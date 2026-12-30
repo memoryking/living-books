@@ -2,21 +2,27 @@
   "name": "living-books",
   "version": "0.1.0",
   "private": true,
+  "engines": { "node": ">=24 <25" },
+  "overrides": { "terser": "5.51.4" },
   "scripts": {
-    "content:sync": "node scripts/build-hanja.mjs",
+    "content:sync": "node scripts/build-hanja.mjs && node scripts/build-ebook-content.mjs",
     "predev": "npm run content:sync",
     "prebuild": "npm run content:sync",
     "test:memory-sync": "node scripts/test-hanja-sync.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "cf:build": "node scripts/cloudflare-build.mjs",
+    "cf:preview": "wrangler dev",
+    "cf:deploy": "wrangler deploy"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1136.0",
+    "@opennextjs/cloudflare": "1.21.2",
     "dotenv": "^18.0.1",
     "marked": "^18.0.11",
-    "next": "16.3.0",
+    "next": "16.5.3",
     "openai": "^7.20.0",
     "qrcode": "^1.5.4",
     "react": "19.2.8",
@@ -30,10 +36,11 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.3.0",
+    "eslint-config-next": "16.5.3",
     "jsqr": "^1.4.0",
     "pngjs": "^7.0.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "4.177.0"
   }
 }

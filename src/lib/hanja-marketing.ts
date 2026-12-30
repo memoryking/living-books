@@ -1,6 +1,7 @@
+import { SITE_ORIGIN } from "./site-origin";
 ﻿import type { DetailOutput } from './generate-detail-page';
 
-const origin = 'https://living-books-beta.vercel.app';
+const origin = SITE_ORIGIN;
 export function hanjaDetails(): DetailOutput[] {
   return (['hanja-memory', 'hanja'] as const).map(id => {
     const app = id === 'hanja-memory';

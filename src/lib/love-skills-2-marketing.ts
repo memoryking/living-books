@@ -1,6 +1,7 @@
+import { SITE_ORIGIN } from "./site-origin";
 import type { DetailOutput } from "./generate-detail-page";
 
-const origin = "https://living-books-beta.vercel.app";
+const origin = SITE_ORIGIN;
 const description = "답장에 흔들리고 같은 싸움을 반복할 때 펼치는 연애의 기술2. 5부·20개 실전 수업, 대화문 20개, 작성 양식과 일주일 실행표를 담은 HTML 전자책입니다.";
 
 export function loveSkills2Details(): DetailOutput {

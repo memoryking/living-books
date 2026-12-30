@@ -1,5 +1,9 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Cloudflare 전자책 이전 (2026-12-30)
+
+전자책 전용 배포: [이전 절차와 검증 기록](docs/CLOUDFLARE_MIGRATION_2026-12-30.md). Node 24를 사용한다. 한자 암기앱은 새 서비스에서 제외하며 한자 전자책은 유지한다. 기존 Vercel 운영은 DNS·아임웹 전환 완료 전까지 유지한다.
+
 ## 암기앱 학습 설계 문서
 
 - [30일 학습 과정 최종 합의·설계 기준](docs/MEMORY_APP_30_DAY_SPEC.md): 한자/영어 독립 앱, 각 1,000개·하루 1시간, 20일 신규+10일 복습, FSRS·박스·미리 복습의 확정/미정 구분. 차기 설계이며 아직 미구현.

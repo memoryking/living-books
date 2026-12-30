@@ -20,6 +20,10 @@
 # next.js
 /.next/
 /out/
+/.open-next/
+/.wrangler/
+.dev.vars*
+/src/generated/ebook-content.json
 
 # production
 /build

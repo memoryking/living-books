@@ -1,6 +1,6 @@
 import { marked } from "marked";
-import fs from "fs";
-import path from "path";
+import { bookSources } from "./ebook-content";
+import { SITE_ORIGIN } from "./site-origin";
 
 // ~ 가 취소선으로 렌더링되는 것 방지
 function escapeTildes(md: string): string {
@@ -200,25 +200,16 @@ interface Section {
 }
 
 function readBookSections(bookId: string): Section[] {
-  const contentDir = path.join(
-    process.cwd(),
-    "data",
-    bookId,
-    "content"
-  );
-  const files = fs.readdirSync(contentDir).sort();
   const sections: Section[] = [];
 
-  for (const file of files) {
-    if (!file.endsWith(".md")) continue;
-    const md = fs.readFileSync(path.join(contentDir, file), "utf-8");
+  for (const { name: file, markdown: md } of bookSources(bookId)) {
     // Extract first heading as title
     const titleMatch = md.match(/^#\s+(.+)/m);
     const title = titleMatch ? titleMatch[1] : file.replace(".md", "");
     const sectionId = "eb-s" + sections.length;
     let html = marked.parse(escapeTildes(md), { async: false }) as string;
     if (bookId === "hanja-memory") {
-      html = html.replaceAll('/hanja-memory/', 'https://living-books-beta.vercel.app/hanja-memory/');
+      html = html.replaceAll('/hanja-memory/', `${SITE_ORIGIN}/hanja-memory/`);
     }
     sections.push({ id: sectionId, title, html });
   }
@@ -325,7 +316,7 @@ function buildWidgetHTML(book: BookMeta, sections: Section[]): string {
     )
     .join("\n");
 
-  const CDN = "https://living-books-beta.vercel.app/widget";
+  const CDN = `${SITE_ORIGIN}/widget`;
 
   return `<!-- ${escHtml(book.emoji)} ${escHtml(book.title)} — 아임웹 위젯용 -->
 <link rel="stylesheet" href="${CDN}/eb-style.css?v=5">

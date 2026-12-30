@@ -8,6 +8,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
+## Cloudflare 전자책 이전 · 2026-12-30
+
+사용자 요청으로 한자 암기앱은 새 호스팅에서 제외한다. 한자 전자책·공통 원고·그림은 유지한다. Cloudflare 이전 작업은 `docs/CLOUDFLARE_MIGRATION_2026-12-30.md`를 따른다. 이 작업의 배포 대상은 Cloudflare이며 아래 기존 Vercel 배포 규칙을 그대로 실행하지 않는다. DNS 및 아임웹 전환이 완료되기 전 기존 master 운영 배포를 유지하고 이전 브랜치에서 검증한다. 새 서버의 `/api/checkin`은 인증 보완 전 비활성화하며 관리자 내보내기는 인증을 요구한다.
+
 ## 전자책 기획·집필·홍보 공통 기준
 
 기존 제작 프롬프트·전문 스킬이 기본이며 새 자료는 기획·목차·본문·부록·상세페이지의 내용 품질 보완에만 적용한다. HTML 전자책·아임웹 코드/iframe 임베딩·뷰어·관리자 내보내기 방식을 변경하지 않는다. PDF 전자책으로 전환하지 않는다. 별도 인쇄 홍보카드 PDF는 기존대로 유지한다. 충돌하면 기존 제작/출력 규칙이 우선한다.

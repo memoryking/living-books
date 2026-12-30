@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SITE_ORIGIN } from "@/lib/site-origin";
 import { imwebFooterStyle } from "@/lib/imweb-embed";
 import { homeScreenGuideCode } from "@/lib/home-screen-guide";
 import linkStatus from '../../../../public/promo/link-status.json';
@@ -100,7 +101,7 @@ function PreviewModal({
 
 /* ── 위젯 카드 (전자책 뷰어) ── */
 function HanjaStudyCard() {
-  const url = 'https://living-books-beta.vercel.app/premium/hanja-memory/read';
+  const url = `${SITE_ORIGIN}/premium/hanja-memory/read`;
   const code = `${imwebFooterStyle}\n<iframe data-lb-hide-imweb-footer src="${url}" title="그림으로 기억하는 한자 453 — 암기앱" style="display:block;width:100%;height:90vh;height:90dvh;min-height:480px;border:0;" allow="clipboard-write"></iframe>`;
   return <section className="p-5 rounded-xl border border-emerald-300 bg-emerald-50/40" aria-label="한자 암기앱 내보내기">
     <h3 className="font-bold text-lg mb-2">암기앱</h3>
@@ -117,7 +118,7 @@ function HanjaStudyCard() {
 
 function WidgetCard({ w }: { w: WidgetData }) {
   const [showCode, setShowCode] = useState(false);
-  const iframeCode = `${imwebFooterStyle}\n<iframe data-lb-hide-imweb-footer id="eb-frame-${w.id}" src="https://living-books-beta.vercel.app/embed/${w.id}" style="width:100%;border:none;overflow:hidden;" scrolling="no"></iframe>
+  const iframeCode = `${imwebFooterStyle}\n<iframe data-lb-hide-imweb-footer id="eb-frame-${w.id}" src="${SITE_ORIGIN}/embed/${w.id}" style="width:100%;border:none;overflow:hidden;" scrolling="no"></iframe>
 <button id="eb-float-${w.id}" style="position:fixed;bottom:24px;right:24px;background:#2563eb;color:#fff;padding:10px 18px;border-radius:50px;cursor:pointer;font-size:14px;font-weight:600;box-shadow:0 2px 12px rgba(37,99,235,.35);z-index:9999;display:none;border:none;" onclick="var f=document.getElementById('eb-frame-${w.id}');if(f){var t=f.getBoundingClientRect().top+window.pageYOffset;window.scrollTo({top:t,behavior:'smooth'});}">📋 목차</button>
 <script>
 (function(){

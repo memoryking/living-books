@@ -1,8 +1,8 @@
 import { generateAllWidgets } from "@/lib/generate-widget";
 import { generateAllDetails } from "@/lib/generate-detail-page";
 import WidgetExportClient from "./WidgetExportClient";
-import fs from "fs";
-import path from "path";
+import { bookSources } from "@/lib/ebook-content";
+import { EBOOK_ONLY } from "@/lib/site-origin";
 
 export const metadata = {
   title: "위젯 내보내기 — 관리자",
@@ -10,16 +10,7 @@ export const metadata = {
 };
 
 function readBookMarkdown(bookId: string): string {
-  const contentDir = path.join(process.cwd(), "data", bookId, "content");
-  try {
-    const files = fs.readdirSync(contentDir).sort();
-    return files
-      .filter((f) => f.endsWith(".md"))
-      .map((f) => fs.readFileSync(path.join(contentDir, f), "utf-8"))
-      .join("\n\n---\n\n");
-  } catch {
-    return "";
-  }
+  return bookSources(bookId).map(file => file.markdown).join("\n\n---\n\n");
 }
 
 export default function ExportPage() {
@@ -28,7 +19,7 @@ export default function ExportPage() {
 
   return (
     <WidgetExportClient
-      widgets={[{id:'hanja-memory',title:'그림으로 기억하는 한자 453 · 암기앱',emoji:'字',subtitle:'오늘 학습 · 미리 복습 · 메타 학습 · 쓰기 비교',html:'',charCount:0,markdown:''}, ...widgets.map((w) => ({
+      widgets={[...(EBOOK_ONLY ? [] : [{id:'hanja-memory',title:'그림으로 기억하는 한자 453 · 암기앱',emoji:'字',subtitle:'오늘 학습 · 미리 복습 · 메타 학습 · 쓰기 비교',html:'',charCount:0,markdown:''}]), ...widgets.map((w) => ({
         id: w.book.id === 'hanja-memory' ? 'hanja' : w.book.id,
         title: w.book.title + (w.book.id === 'hanja-memory' ? ' · 전자책' : ''),
         emoji: w.book.emoji,
@@ -37,7 +28,7 @@ export default function ExportPage() {
         charCount: w.html.length,
         markdown: readBookMarkdown(w.book.id),
       }))]}
-      details={details.map((d) => ({
+      details={details.filter(d => !EBOOK_ONLY || d.id !== "hanja-memory").map((d) => ({
         id: d.id,
         title: d.title,
         emoji: d.emoji,

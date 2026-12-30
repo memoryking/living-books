@@ -1,3 +1,4 @@
+import { SITE_ORIGIN } from "@/lib/site-origin";
 import { generateWidget } from "@/lib/generate-widget";
 import { NextRequest, NextResponse } from "next/server";
 
@@ -12,7 +13,7 @@ export async function GET(
     return new NextResponse("Not Found", { status: 404 });
   }
 
-  const CDN = "https://living-books-beta.vercel.app/widget";
+  const CDN = `${SITE_ORIGIN}/widget`;
   const isPreview = req.nextUrl.searchParams.get("preview") === "1";
 
   // preview 모드: -next 파일 사용, 일반: 현재 파일 사용
