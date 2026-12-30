@@ -19,16 +19,12 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // /embed/* 페이지: 아임웹 도메인에서만 iframe 허용 + 캐시 방지
+        // Approved distribution channels; this allowlist is not purchase authentication.
         source: "/embed/:path*",
         headers: [
           {
             key: "Content-Security-Policy",
-            value: "frame-ancestors vipup.site *.vipup.site",
-          },
-          {
-            key: "X-Frame-Options",
-            value: "SAMEORIGIN",
+            value: "frame-ancestors 'self' https://vipup.site https://*.vipup.site https://vitacoach.kr https://www.vitacoach.kr",
           },
           {
             key: "Cache-Control",

@@ -32,3 +32,11 @@
 ## 아직 확정하지 않은 값
 
 콘텐츠별 포인트, 열람 기간, 재열람·환불 정책, 첫 대표 콘텐츠 주제, 영상 저장·전송 서비스. 연동 조사 전 기존 서비스의 결제/포인트 정책을 추측해서 구현하지 않는다.
+
+## vitacoach 기존 구현 조사
+
+사용자가 확인한 프로젝트는 `C:/Users/memoryking/00_DEV/08_health`다. `src/app/api/health-info-purchases/route.ts`에 포인트 구매와 중복 구매 방지가 있고 `src/lib/server/content.ts`가 사용자별 구매 이력 또는 원장 이용권을 확인한 뒤 콘텐츠 주소를 반환한다. 이 흐름을 재사용한다.
+
+현재 뷰어 `src/app/health-info/view/page.tsx`는 구 Vercel 도메인만 interactiveReader로 인식한다. 새 books.vipup.site를 정확한 origin 비교로 추가해야 한다. 전자책 서버의 frame-ancestors에는 vitacoach.kr과 www.vitacoach.kr을 추가했다. 서버의 구매 확인 후 외부 주소를 반환하는 현재 방식은 주소 공유까지 차단하지는 않는다. 향후 콘텐츠 서버의 이용권 검증과 함께 보완한다.
+
+08_health에는 다른 작업의 미커밋 변경이 다수 있어 현재 작업에서 전체 배포하지 않았다. 운영 브랜치·배포 기준을 분리 확인한 후 해당 연동 변경만 반영한다.
