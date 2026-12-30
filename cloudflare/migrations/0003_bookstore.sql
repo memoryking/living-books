@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS bookstore_settings (
+ id INTEGER PRIMARY KEY CHECK (id = 1),
+ payload TEXT NOT NULL,
+ version INTEGER NOT NULL DEFAULT 1
+);

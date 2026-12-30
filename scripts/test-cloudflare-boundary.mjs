@@ -2,10 +2,11 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import ts from 'typescript';
 let source=fs.readFileSync('cloudflare/worker.ts','utf8');
+source=source.replace(/import \{bookstore\}[^\n]+/, 'const bookstore=()=>new Response("BOOKSTORE");');
 source=source.replace(/import nextWorker[^\n]+/, 'const nextWorker={fetch:()=>new Response("NEXT_OK")};').replace(/import \{videoAdmin[^\n]+/, 'const videoAdmin=()=>new Response("VIDEO_ADMIN");').replace(/export \{[^\n]+/g,'');
 const js=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
 const worker=(await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'))).default;
-for(const path of ['/admin','/admin/read/business-model','/admin/read/hanja','/admin/api/videos','/admin/export','/admin/promo/hanja','/%61dmin/export','/api/books','/api/books/']){
+for(const path of ['/admin','/admin/bookstore','/admin/api/bookstore','/admin/read/business-model','/admin/read/hanja','/admin/api/videos','/admin/export','/admin/promo/hanja','/%61dmin/export','/api/books','/api/books/']){
  const r=await worker.fetch(new Request('https://test.example'+path),{},{});assert.equal(r.status,401,path);
 }
 for(const path of ['/premium/hanja-memory','/premium/hanja-memory/read','/embed/hanja-memory'])assert.equal((await worker.fetch(new Request('https://test.example'+path),{},{})).status,410);

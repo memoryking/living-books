@@ -9,6 +9,7 @@ export default function AdminHome() {
     <h1 className="mt-3 text-3xl font-bold">콘텐츠 관리</h1>
     <p className="mt-3 text-slate-600">전자책을 확인하고 아임웹에 제공할 본문과 상세페이지를 준비합니다.</p>
     <nav className="my-8 flex flex-wrap gap-3">
+      <Link className="rounded-lg bg-emerald-900 px-5 py-3 text-white" href="/admin/bookstore">무료 전자책 서점 관리</Link>
       <Link className="rounded-lg bg-slate-900 px-5 py-3 text-white" href="/admin/export">본문·상세페이지 내보내기</Link>
       <Link className="rounded-lg border px-5 py-3" href="/admin/videos">Gumlet 동영상 관리</Link>
       <a className="rounded-lg border px-5 py-3" href="/guide.html" target="_blank" rel="noreferrer">사용 가이드</a>

@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   async headers() {
     return [
+      {source:'/bookstore/:path*',headers:[{key:'Content-Security-Policy',value:"frame-ancestors 'self' https://vipup.site https://*.vipup.site https://vitacoach.kr https://www.vitacoach.kr"}]},
       {
         source: "/api/:path*",
         headers: [
