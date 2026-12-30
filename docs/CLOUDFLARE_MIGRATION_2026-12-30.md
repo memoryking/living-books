@@ -53,7 +53,18 @@ Pages 입구만 변경한 경우 `cloudflare/pages`에서 `npx wrangler pages de
 - 메뉴 접근권한과 동영상 코드는 변경하지 않았다. 한자 암기앱 페이지는 제외했다.
 - 복구 시 해당 백업의 코드만 원래 위젯에 저장·게시한다. 기존 Vercel 서비스는 복구용으로 유지한다.
 
-GitHub master의 기존 Vercel 자동 배포와 충돌하지 않도록 Cloudflare 이전은 별도 브랜치에서 준비한다. Cloudflare용 자동 빌드 연결이 완료되기 전에는 위 명령으로 배포한다.
+## GitHub 자동 배포
+
+Cloudflare Workers Builds에 `memoryking/living-books`를 연결했다. 운영 브랜치는 `cloudflare-ebooks-20261230`이며 이 브랜치에 push하면 빌드와 검사를 거쳐 `living-books` Worker에 배포한다. `master`는 기존 Vercel 복구용이며 Cloudflare 운영 배포를 트리거하지 않는다.
+
+- Node: `.node-version` 및 빌드 변수 `NODE_VERSION=24`.
+- 루트 디렉터리: `/`.
+- 빌드 명령: `npm run cf:build && node scripts/test-cloudflare-boundary.mjs && node scripts/check-cloudflare-secrets.mjs`.
+- 배포 명령: `npm run cf:deploy`.
+- GitHub 앱의 선택 저장소에 `living-books` 접근 권한이 필요하다.
+- 관리자 인증값은 Worker 런타임 Secret에만 유지하며 GitHub 소스나 빌드 변수로 복사하지 않는다. 산출물 검사는 CI 환경의 비밀값도 검사한다.
+- 고정된 Pages 입구는 Worker Service Binding을 사용하므로 일반 앱·원고 수정 시 별도 Pages 배포가 필요 없다. Pages 입구 코드 변경에만 위 수동 명령을 사용한다.
+- 운영 확인: Cloudflare 배포 화면에서 push한 커밋의 성공을 확인한 뒤 `books.vipup.site`의 전자책·가이드·관리자 접근 보호를 확인한다. 실패 시 로그의 해당 단계를 수정하고 같은 브랜치에 push한다.
 
 ## 완료한 시험 배포 및 검증
 
@@ -66,4 +77,4 @@ GitHub master의 기존 Vercel 자동 배포와 충돌하지 않도록 Cloudflar
 - 배포 산출물 1,723개 텍스트 파일에 로컬 설정의 API 키·토큰·관리자 인증값이 포함되지 않았음을 검사.
 - `npm audit` 0건. Next 16.5.3, OpenNext 1.21.2, Wrangler 4.177.0, Terser 5.51.4 override 사용.
 - 관리자 자격증명은 Git 제외 파일 `.env.cloudflare-admin.local`에만 보관하고 Cloudflare Secret에 등록. 원본 외부 DB 자격증명은 이전하지 않음.
-- Cloudflare 자동 배포 연결은 아직 구성하지 않았다. 현재는 명시적 빌드/배포 방식이다.
+- 최초 이전은 수동 배포로 검증했으며, 이후 GitHub 자동 배포로 전환했다. 운영 절차는 위 GitHub 자동 배포 항목을 따른다.

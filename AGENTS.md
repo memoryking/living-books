@@ -14,6 +14,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## 전자책 기획·집필·홍보 공통 기준
 
+Cloudflare 운영 변경은 `cloudflare-ebooks-20261230` 브랜치에 커밋·push한다. Workers Builds가 빌드·접근 경계 검사·비밀값 산출물 검사를 통과하면 `books.vipup.site`에 자동 반영한다. push 후 해당 커밋의 배포 성공과 운영 응답을 확인한다. `master`는 Vercel 복구용으로 유지하며 아래 과거 Vercel 배포 절차보다 이 규칙을 우선한다.
+
 기존 제작 프롬프트·전문 스킬이 기본이며 새 자료는 기획·목차·본문·부록·상세페이지의 내용 품질 보완에만 적용한다. HTML 전자책·아임웹 코드/iframe 임베딩·뷰어·관리자 내보내기 방식을 변경하지 않는다. PDF 전자책으로 전환하지 않는다. 별도 인쇄 홍보카드 PDF는 기존대로 유지한다. 충돌하면 기존 제작/출력 규칙이 우선한다.
 
 전자책 제작·개정 작업은 `docs/EBOOK_CREATION_PROMPT.md`를 먼저 읽고 필요한 단계에 `docs/EBOOK_PROMPT_MODULES.md`를 적용한다. 메모리학습 세트와 A5 홍보카드는 각각 `docs/skills/memory-learning-ebook-set/SKILL.md`, `docs/skills/ebook-promo-card/SKILL.md`의 전문 규칙을 함께 따른다. 웹 전자책 기본 형식, 공통 원고, 안정적 ID, 전자책 전용 부록을 유지한다. 부분 수정은 관련 단계만 적용한다.
