@@ -380,7 +380,7 @@ function buildWidgetHTML(book: BookMeta, sections: Section[]): string {
 
 <button id="eb-float-toc" class="eb-float" onclick="ebNav('eb-toc')">📋 목차</button>
 
-<script src="${CDN}/${book.id === 'hanja-memory' ? 'hanja-reader.js?v=5' : 'eb-script.js?v=5'}"></script>
+<script src="${CDN}/${book.id === 'hanja-memory' ? 'hanja-reader.js?v=6' : 'eb-script.js?v=6'}"></script>
 ${book.id === 'hanja-memory' ? `<style>
 #eb-float-toc{display:block!important;min-height:44px}
 body:has(.eb-page-mode) #eb-float-toc{bottom:70px}
