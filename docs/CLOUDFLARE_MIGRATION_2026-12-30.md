@@ -15,7 +15,7 @@ Node 24를 사용한다. Windows Node 22.19에서는 OpenNext 빌드 도중 네�
 
 ```powershell
 npm ci
-$env:NEXT_PUBLIC_SITE_ORIGIN='https://living-books.memoryking.workers.dev'
+$env:NEXT_PUBLIC_SITE_ORIGIN='https://books.vipup.site'
 npm run cf:build
 node scripts/test-cloudflare-boundary.mjs
 node scripts/check-cloudflare-secrets.mjs
@@ -32,16 +32,26 @@ npm run cf:deploy
 - 기존 `/api/checkin`에는 사용자 인증 없이 삭제·포인트 변경을 처리하는 코드가 있다. Cloudflare에서는 503으로 비활성화하며 외부 DB 키를 이전하지 않는다. 재개 전 인증된 사용자 소유권과 관리자 권한 검증이 필요하다.
 - iframe 허용 도메인 제한은 구매자 인증을 대체하지 않는다. 이번 작업은 기존 아임웹 접근 통제 방식을 유지하는 호스팅 이전이며 독립 결제/구매자 인증 구현은 아니다.
 
-## 전용 도메인 연결 대기
+## 전용 도메인 연결 완료 · 2026-12-30
 
-현재 연결된 Cloudflare 계정에 `vipup.site` zone이 없다. Workers Custom Domain은 해당 계정의 활성 Cloudflare zone이 필요하다. 단순히 외부 DNS에 workers.dev CNAME만 추가하는 것으로 완료되지 않는다.
+가비아 등록과 아임웹 네임서버를 유지한다. 외부 DNS의 서브도메인을 지원하는 Pages 프로젝트 `living-books-domain`을 도메인 입구로 배포하고, `EBOOK` Service Binding으로 기존 `living-books` Worker에 전달한다. 앱 실행은 Worker가 담당한다.
 
-1. 아임웹 DNS의 전체 레코드(A/CNAME/MX/TXT 등)를 확보한다. 공개 DNS 질의만으로 전체 레코드를 확정하지 않는다.
-2. Cloudflare에 같은 기록을 준비하고 아임웹 웹사이트 레코드는 DNS only로 보존한다.
-3. 기록 대조 및 DNSSEC 확인 후 가비아 네임서버 변경을 승인받아 수행한다. 가비아 도메인 소유·등록은 유지된다.
-4. zone 활성화 후 Workers Custom Domain `books.vipup.site`를 연결한다.
-5. `NEXT_PUBLIC_SITE_ORIGIN=https://books.vipup.site`로 재빌드하고 아임웹 iframe·복사 HTML의 기존 Vercel 주소를 새 주소로 교체한다.
-6. 본문·이미지·하단 전환·목차·관리자·가이드를 확인한 뒤 기존 호스팅 정리를 결정한다.
+1. 아임웹 DNS 기본 A 레코드 2개와 SPF TXT 1개를 확인했다. 기존 기록은 변경하지 않았다.
+2. Pages에 `books.vipup.site`를 등록한 후 아임웹 DNS에 CNAME `books.vipup.site` → `living-books-domain.pages.dev`만 추가했다.
+3. 권한 DNS 응답과 Cloudflare 도메인/인증서 상태 `active`를 확인했다.
+4. `NEXT_PUBLIC_SITE_ORIGIN=https://books.vipup.site`로 재빌드·배포했다. Worker 버전 `6ae557f4-6b99-4e1a-9910-e4a8474e0992`.
+5. 새 도메인에서 전자책 31종, 가이드, 뷰어 JS, 관리자 401, 암기앱 410, 출석 API 503 검사가 통과했다.
+
+Pages 입구만 변경한 경우 `cloudflare/pages`에서 `npx wrangler pages deploy --branch main`을 실행한다. 기존 프로젝트에는 `--force`를 사용하지 않는다. 일반 원고·앱 변경은 위 Worker 빌드/배포 명령만 실행한다.
+
+참조: https://developers.cloudflare.com/pages/configuration/custom-domains/ 및 https://developers.cloudflare.com/pages/functions/bindings/
+
+## 아임웹 연결 전환
+
+- 전자책 30개 페이지와 사용 가이드 1개 코드 위젯의 `https://living-books-beta.vercel.app`을 `https://books.vipup.site`로 교체하고 게시했다.
+- 작업 전 위젯 코드와 메뉴 목록을 `artifacts/cloudflare-20261230/`에 백업했다. 변경 전후 코드 대조에서 주소 교체 외 코드 변경은 없었다. 아임웹 저장 과정에서 빈 `link` 메타데이터가 추가된 위젯은 있다.
+- 메뉴 접근권한과 동영상 코드는 변경하지 않았다. 한자 암기앱 페이지는 제외했다.
+- 복구 시 해당 백업의 코드만 원래 위젯에 저장·게시한다. 기존 Vercel 서비스는 복구용으로 유지한다.
 
 GitHub master의 기존 Vercel 자동 배포와 충돌하지 않도록 Cloudflare 이전은 별도 브랜치에서 준비한다. Cloudflare용 자동 빌드 연결이 완료되기 전에는 위 명령으로 배포한다.
 
@@ -56,4 +66,4 @@ GitHub master의 기존 Vercel 자동 배포와 충돌하지 않도록 Cloudflar
 - 배포 산출물 1,723개 텍스트 파일에 로컬 설정의 API 키·토큰·관리자 인증값이 포함되지 않았음을 검사.
 - `npm audit` 0건. Next 16.5.3, OpenNext 1.21.2, Wrangler 4.177.0, Terser 5.51.4 override 사용.
 - 관리자 자격증명은 Git 제외 파일 `.env.cloudflare-admin.local`에만 보관하고 Cloudflare Secret에 등록. 원본 외부 DB 자격증명은 이전하지 않음.
-- 아직 미완료: 전용 도메인 DNS 연결, 아임웹 저장 코드 교체, Cloudflare 자동 배포 연결. 현재 시험 배포는 기본 주소로 빌드되어 있음.
+- Cloudflare 자동 배포 연결은 아직 구성하지 않았다. 현재는 명시적 빌드/배포 방식이다.
