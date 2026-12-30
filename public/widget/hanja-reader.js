@@ -157,3 +157,4 @@
   showBar();
   try{if(localStorage.getItem('eb-mode')==='page')enter();}catch(_){}
 })();
+(function(){var script=document.createElement('script');script.src=new URL('reading-controls.js?v=1',document.currentScript.src).href;document.head.appendChild(script);})();

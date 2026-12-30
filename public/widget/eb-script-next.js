@@ -384,3 +384,5 @@
   }catch(e){}
 
 })();
+
+(function(){var script=document.createElement('script');script.src=new URL('reading-controls.js?v=1',document.currentScript.src).href;document.head.appendChild(script);})();
