@@ -10,6 +10,7 @@ export default function AdminHome() {
     <p className="mt-3 text-slate-600">전자책을 확인하고 아임웹에 제공할 본문과 상세페이지를 준비합니다.</p>
     <nav className="my-8 flex flex-wrap gap-3">
       <Link className="rounded-lg bg-slate-900 px-5 py-3 text-white" href="/admin/export">본문·상세페이지 내보내기</Link>
+      <Link className="rounded-lg border px-5 py-3" href="/admin/videos">Gumlet 동영상 관리</Link>
       <a className="rounded-lg border px-5 py-3" href="/guide.html" target="_blank" rel="noreferrer">사용 가이드</a>
     </nav>
     <section className="mb-8 rounded-xl border bg-slate-50 p-6 text-slate-800">
@@ -32,8 +33,9 @@ export default function AdminHome() {
       })}
     </div>
     <section className="mt-10 rounded-xl border p-6">
-      <h2 className="text-xl font-semibold">동영상 관리 · 준비 중</h2>
-      <p className="mt-3 text-slate-600">영상·자막·대본·썸네일을 전자책과 연결해 관리할 예정입니다. 아직 영상 등록 및 저장 기능은 제공하지 않습니다.</p>
+      <h2 className="text-xl font-semibold">동영상 관리</h2>
+      <p className="mt-3 text-slate-600">Gumlet 영상 ID, 대본, 자막·썸네일 주소, 연결 전자책과 검수 상태를 등록하고 수정합니다.</p>
+      <Link href="/admin/videos" className="mt-4 inline-block text-blue-700">동영상 관리 열기 →</Link>
     </section>
   </main>;
 }
