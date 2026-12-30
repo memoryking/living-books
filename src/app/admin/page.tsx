@@ -19,6 +19,7 @@ export default function AdminHome() {
       <p className="mt-2 text-sm">현재 개별 본문 주소는 기존 임베딩을 위해 유지됩니다. 구매 권한을 검사하는 기능은 아직 연결되지 않았습니다.</p>
     </section>
     <h2 className="mb-4 text-xl font-semibold">전자책 {PREMIUM_BOOKS.length}종</h2>
+    <p className="mb-4 text-sm text-slate-600">‘본문 확인’을 누르면 관리자 열람 화면에서 전자책이 열립니다. 임베딩 주소를 새 탭에 직접 입력하면 접근 제한 안내가 표시됩니다.</p>
     <div className="grid gap-4 md:grid-cols-2">
       {PREMIUM_BOOKS.map(book => {
         const id=book.id==='hanja-memory'?'hanja':book.id;
@@ -26,7 +27,7 @@ export default function AdminHome() {
           <h3 className="text-lg font-semibold">{book.emoji} {book.title}</h3>
           <p className="mt-2 text-sm text-slate-500">{book.subtitle}</p>
           <div className="mt-4 flex gap-5 text-sm font-medium">
-            <a href={`/embed/${id}`} target="_blank" rel="noreferrer" className="text-blue-700">본문 확인 ↗</a>
+            <a href={`/admin/read/${id}`} target="_blank" rel="noreferrer" className="text-blue-700">본문 확인 ↗</a>
             <a href={`https://vipup.site/${id}`} target="_blank" rel="noreferrer" className="text-blue-700">아임웹 페이지 ↗</a>
           </div>
         </article>;
