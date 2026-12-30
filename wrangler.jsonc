@@ -9,7 +9,7 @@
     "binding": "ASSETS",
     "html_handling": "none",
     "not_found_handling": "none",
-    "run_worker_first": ["/admin/*", "/premium/hanja-memory", "/premium/hanja-memory/*", "/embed/hanja-memory", "/api/checkin"]
+    "run_worker_first": ["/", "/robots.txt", "/sitemap.xml", "/admin", "/admin/*", "/api/books", "/api/books/*", "/premium/hanja-memory", "/premium/hanja-memory/*", "/embed/hanja-memory", "/api/checkin"]
   },
   "services": [{"binding": "WORKER_SELF_REFERENCE", "service": "living-books"}],
   "vars": {"NEXT_PUBLIC_SITE_ORIGIN": "https://books.vipup.site", "NEXT_PUBLIC_EBOOK_ONLY": "true"},

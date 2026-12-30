@@ -9,12 +9,16 @@ export default {
     let path: string;
     try { path = decodeURIComponent(new URL(request.url).pathname); }
     catch { return new Response('Invalid path', {status:400}); }
+    if (path === '/' || path === '/sitemap.xml') {
+      return new Response('Not found', {status:404, headers:{'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store'}});
+    }
+    if (path === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', {headers:{'Content-Type':'text/plain; charset=utf-8'}});
     if (path === '/premium/hanja-memory' || path.startsWith('/premium/hanja-memory/') || path === '/embed/hanja-memory') {
       return new Response('This learning app is retired.', {status: 410});
     }
     // The legacy check-in API needs authenticated ownership checks before migration.
     if (path === '/api/checkin') return Response.json({error:'Check-in service is unavailable on this deployment.'}, {status:503});
-    const isAdmin = path === '/admin' || path.startsWith('/admin/');
+    const isAdmin = path === '/admin' || path.startsWith('/admin/') || path === '/api/books' || path.startsWith('/api/books/');
     if (isAdmin) {
       const expected = env.EBOOK_ADMIN_AUTH;
       if (!expected || request.headers.get('Authorization') !== expected) {
@@ -22,8 +26,9 @@ export default {
       }
     }
     const response = await nextWorker.fetch(request, env, ctx);
-    if (!isAdmin) return response;
     const privateResponse = new Response(response.body, response);
+    privateResponse.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    if (!isAdmin) return privateResponse;
     privateResponse.headers.set('Cache-Control', 'private, no-store');
     privateResponse.headers.append('Vary', 'Authorization');
     return privateResponse;
