@@ -9,6 +9,8 @@
     "predev": "npm run content:sync",
     "prebuild": "npm run content:sync",
     "test:memory-sync": "node scripts/test-hanja-sync.mjs",
+    "video:upload": "node scripts/upload-video.mjs",
+    "test:video-upload": "node --test scripts/test-video-upload.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

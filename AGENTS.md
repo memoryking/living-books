@@ -14,6 +14,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## 전자책 기획·집필·홍보 공통 기준
 
+영상 제작 완료 시 `docs/VIDEO_API_UPLOAD.md`를 따른다. 렌더 성공·내용 검수 후 `npm run video:upload -- <영상파일> <제작정보.json>`로 Gumlet 업로드와 관리자 초안 등록을 수행한다. 실패하면 진행 기록을 유지하고 미완료 상태를 알린다. Gumlet 키가 없으면 실제 업로드 성공을 주장하지 않는다. 공개 발행과 포인트 이용권은 별도 승인·연동 단계다.
+
 Cloudflare 운영 변경은 `cloudflare-ebooks-20261230` 브랜치에 커밋·push한다. Workers Builds가 빌드·접근 경계 검사·비밀값 산출물 검사를 통과하면 `books.vipup.site`에 자동 반영한다. push 후 해당 커밋의 배포 성공과 운영 응답을 확인한다. `master`는 Vercel 복구용으로 유지하며 아래 과거 Vercel 배포 절차보다 이 규칙을 우선한다.
 
 기존 제작 프롬프트·전문 스킬이 기본이며 새 자료는 기획·목차·본문·부록·상세페이지의 내용 품질 보완에만 적용한다. HTML 전자책·아임웹 코드/iframe 임베딩·뷰어·관리자 내보내기 방식을 변경하지 않는다. PDF 전자책으로 전환하지 않는다. 별도 인쇄 홍보카드 PDF는 기존대로 유지한다. 충돌하면 기존 제작/출력 규칙이 우선한다.

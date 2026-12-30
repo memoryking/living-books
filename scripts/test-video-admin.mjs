@@ -14,6 +14,9 @@ assert.equal((await videoAdmin(request(valid,'https://evil.example'),db)).status
 assert.equal(calls,0);
 assert.equal((await videoAdmin(request({...valid,transcript:'x'.repeat(100001)}),db)).status,413);
 assert.equal((await videoAdmin(request(valid),db)).status,201);
+const duplicateDb={prepare(){return {bind(){return this},async run(){return {meta:{changes:0}}},async all(){return {results:[{id:'existing',asset_id:valid.asset_id}]}}}}};
+const retry=request(valid);retry.headers.set('Idempotency-Key','a'.repeat(64));
+const reused=await videoAdmin(retry,duplicateDb);assert.equal(reused.status,200);assert.equal((await reused.json()).id,'existing');
 changes=0;
 assert.equal((await videoAdmin(request({...valid,id:'11111111-1111-1111-1111-111111111111',version:1},'https://books.example','PUT'),db)).status,409);
 assert.equal((await videoAdmin(new Request('https://books.example/admin/api/videos'),undefined)).status,503);

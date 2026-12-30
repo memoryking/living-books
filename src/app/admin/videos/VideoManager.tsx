@@ -15,6 +15,7 @@ export default function VideoManager({books}:{books:{id:string;title:string}[]})
   <Link href="/admin" className="text-sm text-blue-700">← 콘텐츠 관리</Link>
   <h1 className="mt-5 text-3xl font-bold">Gumlet 동영상 관리</h1>
   <p className="mt-3 text-slate-600">Gumlet에 업로드한 영상의 ID를 등록하고 전자책과 연결합니다. 저장한 정보는 서버에 보관됩니다.</p>
+  <p className="mt-2 text-sm text-slate-600">제작 폴더의 video:upload 명령으로 API 업로드를 완료하면 이 목록에 초안이 자동 등록됩니다.</p>
   <p className="mt-2 text-sm text-slate-600">검수 완료는 공개 발행을 뜻하지 않습니다. 유료 재생 보호와 포인트 열람 연동은 별도로 설정합니다.</p>
   <div className="mt-8 grid gap-8 lg:grid-cols-2">
    <section><h2 className="text-xl font-semibold">등록 영상 {videos.length}개</h2>

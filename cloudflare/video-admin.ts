@@ -38,8 +38,16 @@ export async function videoAdmin(request: Request, db?: ContentDB) {
  try{input=JSON.parse(new TextDecoder().decode(bytes));if(!input||typeof input!=='object'||Array.isArray(input))throw new Error('입력 형식이 올바르지 않습니다.');value=validateVideo(input);}catch(e){return json({error:e instanceof Error?e.message:'입력 형식이 올바르지 않습니다.'},400);}
  const now=new Date().toISOString();
  if(request.method==='POST') {
+  const ingestionKey=request.headers.get('Idempotency-Key');
+  if(ingestionKey&&!/^[a-f0-9]{64}$/.test(ingestionKey))return json({error:'자동 등록 키가 올바르지 않습니다.'},400);
   const id=crypto.randomUUID();
-  await db.prepare('INSERT INTO videos (id,title,asset_id,book_id,summary,transcript,captions_url,thumbnail_url,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)').bind(id,value.title,value.asset_id,value.book_id,value.summary,value.transcript,value.captions_url,value.thumbnail_url,value.status,now,now).run();
+  const result=await db.prepare('INSERT INTO videos (id,title,asset_id,book_id,summary,transcript,captions_url,thumbnail_url,status,created_at,updated_at,ingestion_key) VALUES (?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(ingestion_key) DO NOTHING').bind(id,value.title,value.asset_id,value.book_id,value.summary,value.transcript,value.captions_url,value.thumbnail_url,value.status,now,now,ingestionKey).run();
+  if(result.meta.changes===0&&ingestionKey){
+   const existing=await db.prepare('SELECT id,asset_id FROM videos WHERE ingestion_key=?').bind(ingestionKey).all();
+   const row=existing.results[0] as {id:string;asset_id:string}|undefined;
+   if(!row||row.asset_id!==value.asset_id)return json({error:'이 파일은 다른 영상 ID로 이미 등록되어 있습니다. 관리자 목록을 확인해 주세요.'},409);
+   return json({id:row.id,reused:true});
+  }
   return json({id},201);
  }
  if(typeof input.id!=='string'||!/^[a-f0-9-]{36}$/.test(input.id)||!Number.isSafeInteger(input.version))return json({error:'수정 대상이 올바르지 않습니다.'},400);
