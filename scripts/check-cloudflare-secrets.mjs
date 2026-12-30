@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'dotenv';
 const secrets=[];
+// CI deployment credentials are environment variables, not local .env files.
+for(const [key,value] of Object.entries(process.env))if(!key.startsWith('NEXT_PUBLIC_')&&/KEY|TOKEN|SECRET|PASSWORD|AUTH/.test(key)&&value?.length>8)secrets.push({key,value});
 for(const file of fs.readdirSync('.').filter(n=>/^\.env($|\.)/.test(n))){
  for(const [key,value] of Object.entries(parse(fs.readFileSync(file))))if(!key.startsWith('NEXT_PUBLIC_')&&/KEY|TOKEN|SECRET|PASSWORD|AUTH/.test(key)&&value.length>8)secrets.push({key,value});
 }
